@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useMutation } from '@apollo/client/react'
+import { useMutation } from '@apollo/client'
 import { ALL_AUTHORS, ALL_BOOKS, CREATE_BOOK } from '../queries'
 
 const updateBookCache = (cache, query, addedBook) => {
@@ -56,14 +56,18 @@ const NewBook = ({ show, setError }) => {
   const submit = async (event) => {
     event.preventDefault()
 
-    createBook({
-      variables: {
-        title,
-        author,
-        published: Number(published),
-        genres,
-      },
-    })
+    try {
+      await createBook({
+        variables: {
+          title,
+          author,
+          published: Number(published),
+          genres,
+        },
+      })
+    } catch (e) {
+      // handled by onError
+    }
 
     setTitle('')
     setPublished('')
@@ -83,29 +87,34 @@ const NewBook = ({ show, setError }) => {
     <div>
       <form onSubmit={submit}>
         <div>
-          title{' '}
+          <label htmlFor="title">title</label>{' '}
           <input
+            id="title"
             value={title}
             onChange={({ target }) => setTitle(target.value)}
           />
         </div>
         <div>
-          author{' '}
+          <label htmlFor="author">author</label>{' '}
           <input
+            id="author"
             value={author}
             onChange={({ target }) => setAuthor(target.value)}
           />
         </div>
         <div>
-          published{' '}
+          <label htmlFor="published">published</label>{' '}
           <input
+            id="published"
             type="number"
             value={published}
             onChange={({ target }) => setPublished(target.value)}
           />
         </div>
         <div>
+          <label htmlFor="genre">genre</label>{' '}
           <input
+            id="genre"
             value={genre}
             onChange={({ target }) => setGenre(target.value)}
           />
