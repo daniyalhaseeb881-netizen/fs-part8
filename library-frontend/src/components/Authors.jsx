@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useQuery, useMutation } from '@apollo/client/react'
+import { useQuery, useMutation } from '@apollo/client'
 import { ALL_AUTHORS, EDIT_AUTHOR } from '../queries'
 
 const Authors = ({ show, token, setError }) => {
@@ -65,8 +65,10 @@ const Authors = ({ show, token, setError }) => {
           <h3>Set birthyear</h3>
           <form onSubmit={submit}>
             <div>
-              name{' '}
+              <label htmlFor="author-select">name</label>{' '}
               <select
+                id="author-select"
+                name="name"
                 value={selectedName}
                 onChange={({ target }) => setName(target.value)}
               >
@@ -78,8 +80,9 @@ const Authors = ({ show, token, setError }) => {
               </select>
             </div>
             <div>
-              born{' '}
+              <label htmlFor="born">born</label>{' '}
               <input
+                id="born"
                 type="number"
                 value={born}
                 onChange={({ target }) => setBorn(target.value)}

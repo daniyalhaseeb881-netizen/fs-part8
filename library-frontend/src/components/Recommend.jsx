@@ -1,4 +1,4 @@
-import { useQuery } from '@apollo/client/react'
+import { useQuery } from '@apollo/client'
 import { ALL_BOOKS, ME } from '../queries'
 
 const Recommend = ({ show, token }) => {

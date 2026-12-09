@@ -2,11 +2,15 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
 
-import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
-import { ApolloProvider } from '@apollo/client/react'
-import { SetContextLink } from '@apollo/client/link/context'
+import {
+  ApolloClient,
+  ApolloProvider,
+  HttpLink,
+  InMemoryCache,
+} from '@apollo/client'
+import { setContext } from '@apollo/client/link/context'
 
-const authLink = new SetContextLink(({ headers }) => {
+const authLink = setContext((_, { headers }) => {
   const token = localStorage.getItem('library-user-token')
   return {
     headers: {

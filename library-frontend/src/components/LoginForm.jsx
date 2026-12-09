@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useMutation } from '@apollo/client/react'
+import { useMutation } from '@apollo/client'
 import { LOGIN } from '../queries'
 
 const LoginForm = ({ show, setError, setToken, setPage }) => {
@@ -16,7 +16,7 @@ const LoginForm = ({ show, setError, setToken, setPage }) => {
       setPage('authors')
     },
     onError: (error) => {
-      setError(error.message)
+      setError(`Login failed: ${error.message}`)
     },
   })
 
@@ -34,15 +34,17 @@ const LoginForm = ({ show, setError, setToken, setPage }) => {
       <h2>Login</h2>
       <form onSubmit={submit}>
         <div>
-          username{' '}
+          <label htmlFor="username">username</label>{' '}
           <input
+            id="username"
             value={username}
             onChange={({ target }) => setUsername(target.value)}
           />
         </div>
         <div>
-          password{' '}
+          <label htmlFor="password">password</label>{' '}
           <input
+            id="password"
             type="password"
             value={password}
             onChange={({ target }) => setPassword(target.value)}
